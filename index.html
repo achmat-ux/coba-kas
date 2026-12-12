@@ -14,6 +14,8 @@
         .page-section.active { display: block; }
         .input-form { display: none; }
         .input-form.active { display: block; }
+        .riwayat-form { display: none; }
+        .riwayat-form.active { display: block; }
         
         @media print {
             body { 
@@ -47,11 +49,11 @@
 <body class="bg-slate-100 flex flex-col lg:flex-row text-slate-700">
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycby53j8-XrqGeLaX9q2hThCDX0U7_v6jmNTWwSmDiR-pHJWvsMe6xX8fVYesYL9K2xfIYg/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW"; 
     </script>
 
-    <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-20">
+    <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30">
         <div class="flex items-center gap-3 lg:gap-4 mb-4 lg:mb-12 border-b border-slate-700 pb-4 lg:pb-6 justify-between lg:justify-start">
             <div class="flex items-center gap-3">
                 <img id="main-logo-img" src="" alt="Logo" class="w-10 h-10 lg:w-16 lg:h-16 rounded-xl object-contain p-1 border border-slate-600 shadow-lg bg-white">
@@ -72,12 +74,11 @@
     </div>
 
     <div class="flex-1 w-full lg:pl-72 min-h-screen flex flex-col relative overflow-x-hidden">
-        <div id="loading-state" class="hidden absolute inset-0 bg-slate-100/70 flex flex-col items-center justify-center z-50">
+        <div id="loading-state" class="hidden fixed inset-0 bg-slate-100/70 flex flex-col items-center justify-center z-20">
             <div class="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent mb-4"></div>
             <p class="text-slate-600 font-semibold text-sm">Sedang memproses sinkronisasi data...</p>
         </div>
 
-        <!-- DASHBOARD -->
         <div id="dashboard" class="page-section active p-10 space-y-8">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-bold text-slate-800">Dashboard Financial</h2>
@@ -85,25 +86,25 @@
                     <i class="fas fa-sync-alt"></i> Refresh Data
                 </button>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3">
-                    <div class="bg-blue-50 text-blue-600 p-3 rounded-2xl text-lg"><i class="fas fa-wallet"></i></div>
-                    <div><p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Cash</p><h3 id="saldoCash" class="text-lg font-bold text-slate-800">Rp 0</h3></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="bg-blue-50 text-blue-600 p-4 rounded-2xl text-xl"><i class="fas fa-wallet"></i></div>
+                    <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Cash</p><h3 id="saldoCash" class="text-xl font-bold text-slate-800">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3">
-                    <div class="bg-purple-50 text-purple-600 p-3 rounded-2xl text-lg"><i class="fas fa-university"></i></div>
-                    <div><p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">BNI</p><h3 id="saldoBNI" class="text-lg font-bold text-slate-800">Rp 0</h3></div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="bg-purple-50 text-purple-600 p-4 rounded-2xl text-xl"><i class="fas fa-university"></i></div>
+                    <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BNI</p><h3 id="saldoBNI" class="text-xl font-bold text-slate-800">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3">
-                    <div class="bg-orange-50 text-orange-600 p-3 rounded-2xl text-lg"><i class="fas fa-university"></i></div>
-                    <div><p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">BRI</p><h3 id="saldoBRI" class="text-lg font-bold text-slate-800">Rp 0</h3></div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="bg-orange-50 text-orange-600 p-4 rounded-2xl text-xl"><i class="fas fa-university"></i></div>
+                    <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BRI</p><h3 id="saldoBRI" class="text-xl font-bold text-slate-800">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3">
-                    <div class="bg-cyan-50 text-cyan-600 p-3 rounded-2xl text-lg"><i class="fas fa-university"></i></div>
-                    <div><p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Mandiri</p><h3 id="saldoMandiri" class="text-lg font-bold text-slate-800">Rp 0</h3></div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="bg-cyan-50 text-cyan-600 p-4 rounded-2xl text-xl"><i class="fas fa-university"></i></div>
+                    <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Mandiri</p><h3 id="saldoMandiri" class="text-xl font-bold text-slate-800">Rp 0</h3></div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 <div class="bg-emerald-500 p-6 rounded-3xl text-white shadow-lg"><p class="text-emerald-100 text-sm">Masuk (Bln Ini)</p><h4 id="totalPemasukan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
                 <div class="bg-red-500 p-6 rounded-3xl text-white shadow-lg"><p class="text-red-100 text-sm">Keluar (Bln Ini)</p><h4 id="totalPengeluaran" class="text-2xl font-bold mt-1">Rp 0</h4></div>
                 <div class="bg-purple-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-purple-100 text-sm">Laba Bersih</p><h4 id="totalKeuntungan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
@@ -114,7 +115,6 @@
             </div>
         </div>
 
-        <!-- INPUT -->
         <div id="input" class="page-section p-10">
             <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
@@ -134,25 +134,22 @@
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Daftar Item Pemesanan</label>
                         <div id="items-container" class="space-y-4">
-                            <div class="item-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                                    <option value="">-- Pilih Kategori / Manual --</option>
+                                    <option value="">-- Kategori --</option>
                                 </select>
-                                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
-                                <input type="text" placeholder="Harga Satuan" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
+                                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
+                                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
                                 <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                             </div>
                         </div>
                         <button onclick="addItem()" class="text-emerald-600 font-semibold text-sm hover:underline mt-2 inline-block">+ Tambah Item Baru</button>
                     </div>
 
-                    <!-- Input Diskon -->
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between gap-4">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-600">Diskon / Potongan Harga</label>
-                            <p class="text-xs text-slate-400">Masukkan nilai potongan harga total (opsional)</p>
-                        </div>
-                        <input type="text" id="inputDiskon" placeholder="Rp 0" oninput="formatInputRupiah(this); hitungTotal()" class="w-48 p-3 border border-slate-200 rounded-xl outline-none bg-white text-right font-bold text-rose-500">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Diskon (Opsional)</label>
+                        <input type="text" id="inputDiskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotal()" class="w-full p-4 border border-slate-200 rounded-2xl outline-none">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
@@ -167,7 +164,7 @@
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="block text-sm font-semibold text-slate-600">Manual DP / Bayar</label>
+                                <label class="block text-sm font-semibold text-slate-600">Manual DP / Pembayaran awal</label>
                                 <select id="persenDP" onchange="isManualDP=false; hitungTotal()" class="text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded px-2 py-1 outline-none">
                                     <option value="0.5">DP 50%</option>
                                     <option value="0.7">DP 70%</option>
@@ -231,40 +228,33 @@
             </div>
         </div>
 
-        <!-- MENU KATEGORI & HARGA -->
         <div id="kategori" class="page-section p-10 space-y-6">
             <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
                 <div class="flex justify-between items-center border-b pb-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-800">Manajemen Kategori & Harga</h2>
-                        <p class="text-xs text-slate-400 mt-1">Tambah, edit harga, atau hapus kategori produk cetakan</p>
-                    </div>
-                    <button onclick="tambahBarisKategori()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow-md transition">
-                        <i class="fas fa-plus mr-1"></i> Tambah Kategori
+                    <h2 class="text-2xl font-bold text-slate-800">Pengaturan Kategori & Harga</h2>
+                    <button onclick="tambahBarisKategori()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow transition">
+                        + Tambah Kategori
                     </button>
                 </div>
-                
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 border-b text-slate-400 font-bold text-xs uppercase">
                                 <th class="p-3">Nama Kategori</th>
-                                <th class="p-3">Harga Satuan (Rp)</th>
-                                <th class="p-3">Tipe Hitung</th>
-                                <th class="p-3 text-center">Aksi</th>
+                                <th class="p-3">Harga</th>
+                                <th class="p-3">Perhitungan</th>
+                                <th class="p-3 text-center">Hapus</th>
                             </tr>
                         </thead>
-                        <tbody id="tbody-kategori-master" class="divide-y divide-slate-100 text-sm"></tbody>
+                        <tbody id="tbody-kategori" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
-
-                <button onclick="simpanMasterKategori()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-2xl transition shadow-lg">
-                    SIMPAN PERUBAHAN KATEGORI
+                <button onclick="simpanKategori()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-2xl transition shadow-lg">
+                    SIMPAN KATEGORI
                 </button>
             </div>
         </div>
 
-        <!-- ESTIMASI -->
         <div id="estimasi" class="page-section p-10 space-y-6">
             <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
                 <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Kalkulator Estimasi Harga</h2>
@@ -304,7 +294,6 @@
             </div>
         </div>
 
-        <!-- ORDERFLOW -->
         <div id="orderflow" class="page-section p-10 space-y-6">
             <h2 class="text-2xl font-bold text-slate-800">Orderflow Monitoring (Deadline H+7)</h2>
             <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-x-auto w-full min-w-full">
@@ -324,7 +313,6 @@
             </div>
         </div>
 
-        <!-- RIWAYAT -->
         <div id="riwayat" class="page-section p-10 space-y-8">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-bold text-slate-800">Riwayat Buku Keuangan</h2>
@@ -418,8 +406,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Diskon Total</label>
-                    <input type="text" id="edit-diskon" placeholder="Rp 0" oninput="formatInputRupiah(this); hitungTotalEdit()" class="w-full p-3 border rounded-xl text-sm font-bold text-rose-500">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Diskon</label>
+                    <input type="text" id="edit-diskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotalEdit()" class="w-full p-3 border rounded-xl text-sm">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border">
@@ -482,6 +470,7 @@
                         <option value="BNI">Transfer BNI</option>
                         <option value="Mandiri">Transfer Mandiri</option>
                     </select>
+                    <p class="text-[10px] text-slate-400 mt-1">Contoh: Saat DP menggunakan BRI, saat Pelunasan dapat diubah menggunakan BNI atau Mandiri.</p>
                 </div>
             </div>
             <div class="flex gap-3 pt-2">
@@ -553,16 +542,12 @@
             </div>
 
             <div class="w-80 border border-slate-300 rounded-xl overflow-hidden shadow-sm text-xs font-semibold">
-                <div class="flex justify-between items-center p-3 bg-slate-50/50" id="print-subtotal-row">
-                    <span class="text-slate-500">Subtotal Barang</span>
-                    <span id="print-subtotal-val" class="text-slate-900 font-bold text-right">Rp 0</span>
-                </div>
-                <div id="print-diskon-row" class="hidden justify-between items-center border-t border-slate-200 p-3 text-rose-600 bg-rose-50/10">
-                    <span>Diskon / Potongan</span>
+                <div class="hidden justify-between items-center p-3 bg-slate-50/50 text-rose-600" id="print-diskon-row">
+                    <span>Diskon</span>
                     <span id="print-diskon-val" class="font-bold text-right">- Rp 0</span>
                 </div>
-                <div class="flex justify-between items-center border-t border-slate-200 p-3 bg-slate-100 font-bold" id="print-total-row">
-                    <span class="text-slate-700">Total Keseluruhan</span>
+                <div class="flex justify-between items-center border-t border-slate-200 p-3 bg-slate-50/50" id="print-total-row">
+                    <span class="text-slate-500">Total Keseluruhan</span>
                     <span id="print-total" class="text-slate-900 font-black text-right">Rp 0</span>
                 </div>
                 <div class="flex justify-between items-center border-t border-slate-200 p-3 text-emerald-700 bg-emerald-50/20" id="print-dp-row">
@@ -586,7 +571,7 @@
         let localNotaList = [];
         let localExpList = [];
         let isManualDP = false;
-        let masterKategoriList = [];
+        let masterKategoriList = [{ nama: "Spanduk", harga: 25000, tipe: "spanduk" }];
 
         function formatInputRupiah(elm) {
             let val = elm.value.replace(/[^0-9]/g, '');
@@ -597,6 +582,10 @@
         function parseRupiah(val) {
             return Number(val.toString().replace(/[^0-9]/g, '')) || 0;
         }
+        function parseQtyMeter(val) {
+            const clean = String(val || '').replace(',', '.').replace(/[^0-9.]/g, '');
+            return parseFloat(clean) || 0;
+        }
         function markManualDP() {
             isManualDP = true;
         }
@@ -604,9 +593,12 @@
         function showPage(pageId, element) {
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            if(element) element.classList.add('active');
-            if(pageId === 'kategori') loadMasterKategoriUI();
+            const page = document.getElementById(pageId);
+            if(page) page.classList.add('active');
+            const navEl = element ? (element.closest ? (element.closest('.nav-item') || element) : element)
+                                  : document.querySelector(`.nav-item[onclick*="'${pageId}'"]`);
+            if(navEl && navEl.classList) navEl.classList.add('active');
+            if(pageId === 'kategori') renderKategoriTable();
         }
 
         function showInput(type, element) {
@@ -620,98 +612,94 @@
             element.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
         }
 
-        async function fetchMasterKategori() {
+        async function loadKategori() {
             try {
                 const res = await fetch(`${API_URL}?action=getKategori`);
-                masterKategoriList = await res.json();
-                populateKategoriDropdowns();
+                const data = await res.json();
+                if(Array.isArray(data) && data.length > 0) {
+                    masterKategoriList = data;
+                }
             } catch(e) {
-                console.error("Gagal ambil kategori", e);
+                console.error("Load kategori error", e);
             }
+            populateKategoriSelects();
         }
 
-        function populateKategoriDropdowns() {
-            document.querySelectorAll('.item-kategori').forEach(select => {
-                const currentVal = select.value;
-                select.innerHTML = '<option value="">-- Pilih Kategori / Manual --</option>';
-                masterKategoriList.forEach(cat => {
+        function populateKategoriSelects() {
+            document.querySelectorAll('.item-kategori').forEach(sel => {
+                const current = sel.value;
+                sel.innerHTML = '<option value="">-- Kategori --</option>';
+                masterKategoriList.forEach(k => {
                     const opt = document.createElement('option');
-                    opt.value = cat.nama;
-                    opt.setAttribute('data-harga', cat.harga);
-                    opt.setAttribute('data-tipe', cat.tipe);
-                    opt.innerText = `${cat.nama} (Rp ${Number(cat.harga).toLocaleString('id-ID)})`;
-                    if(cat.nama === currentVal) opt.selected = true;
-                    select.appendChild(opt);
+                    opt.value = k.nama;
+                    opt.dataset.harga = k.harga;
+                    opt.dataset.tipe = k.tipe;
+                    opt.innerText = k.nama;
+                    if(k.nama === current) opt.selected = true;
+                    sel.appendChild(opt);
                 });
             });
         }
 
-        function onKategoriChange(selectElm) {
-            const row = selectElm.closest('.item-row');
-            const selectedOpt = selectElm.options[selectElm.selectedIndex];
-            const priceInput = row.querySelector('.price');
+        function onKategoriChange(sel) {
+            const row = sel.closest('.item-row');
+            const opt = sel.options[sel.selectedIndex];
             const nameInput = row.querySelector('.item-name');
-
-            if(selectedOpt && selectedOpt.value) {
-                priceInput.value = Number(selectedOpt.getAttribute('data-harga') || 0).toLocaleString('id-ID');
-                nameInput.value = selectedOpt.value;
-            } else {
-                priceInput.value = '';
-                nameInput.value = '';
+            const priceInput = row.querySelector('.price');
+            if(opt && opt.value) {
+                if(!nameInput.value) nameInput.value = opt.value;
+                priceInput.value = Number(opt.dataset.harga || 0).toLocaleString('id-ID');
             }
             hitungTotal();
         }
 
-        function loadMasterKategoriUI() {
-            const tbody = document.getElementById('tbody-kategori-master');
+        function renderKategoriTable() {
+            const tbody = document.getElementById('tbody-kategori');
             tbody.innerHTML = '';
-            masterKategoriList.forEach((cat, index) => {
+            masterKategoriList.forEach(k => {
                 const tr = document.createElement('tr');
-                tr.className = "border-b hover:bg-slate-50";
                 tr.innerHTML = `
-                    <td class="p-3"><input type="text" value="${cat.nama}" class="kat-nama p-2 border rounded-xl w-full text-sm outline-none"></td>
-                    <td class="p-3"><input type="text" value="${Number(cat.harga).toLocaleString('id-ID')}" oninput="formatInputRupiah(this)" class="kat-harga p-2 border rounded-xl w-full text-sm outline-none"></td>
+                    <td class="p-3"><input type="text" value="${k.nama}" class="kat-nama p-2 border rounded-xl w-full"></td>
+                    <td class="p-3"><input type="text" value="${Number(k.harga || 0).toLocaleString('id-ID')}" oninput="formatInputRupiah(this)" class="kat-harga p-2 border rounded-xl w-full"></td>
                     <td class="p-3">
-                        <select class="kat-tipe p-2 border rounded-xl w-full text-sm bg-white outline-none">
-                            <option value="normal" ${cat.tipe === 'normal' ? 'selected' : ''}>Normal (Qty Biasa)</option>
-                            <option value="spanduk" ${cat.tipe === 'spanduk' ? 'selected' : ''}>Spanduk (Bulat 0,5m ke 1m)</option>
+                        <select class="kat-tipe p-2 border rounded-xl bg-white w-full">
+                            <option value="normal" ${k.tipe !== 'spanduk' ? 'selected' : ''}>Normal</option>
+                            <option value="spanduk" ${k.tipe === 'spanduk' ? 'selected' : ''}>Spanduk (0,5m = 1m)</option>
                         </select>
                     </td>
-                    <td class="p-3 text-center"><button onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 p-2"><i class="fas fa-trash"></i></button></td>`;
+                    <td class="p-3 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 p-2"><i class="fas fa-trash"></i></button></td>`;
                 tbody.appendChild(tr);
             });
         }
 
         function tambahBarisKategori() {
-            const tbody = document.getElementById('tbody-kategori-master');
+            const tbody = document.getElementById('tbody-kategori');
             const tr = document.createElement('tr');
-            tr.className = "border-b hover:bg-slate-50";
             tr.innerHTML = `
-                <td class="p-3"><input type="text" placeholder="Nama Kategori Baru" class="kat-nama p-2 border rounded-xl w-full text-sm outline-none"></td>
-                <td class="p-3"><input type="text" placeholder="Harga" oninput="formatInputRupiah(this)" class="kat-harga p-2 border rounded-xl w-full text-sm outline-none"></td>
+                <td class="p-3"><input type="text" placeholder="Nama Kategori" class="kat-nama p-2 border rounded-xl w-full"></td>
+                <td class="p-3"><input type="text" placeholder="Harga" oninput="formatInputRupiah(this)" class="kat-harga p-2 border rounded-xl w-full"></td>
                 <td class="p-3">
-                    <select class="kat-tipe p-2 border rounded-xl w-full text-sm bg-white outline-none">
-                        <option value="normal">Normal (Qty Biasa)</option>
-                        <option value="spanduk">Spanduk (Bulat 0,5m ke 1m)</option>
+                    <select class="kat-tipe p-2 border rounded-xl bg-white w-full">
+                        <option value="normal">Normal</option>
+                        <option value="spanduk">Spanduk (0,5m = 1m)</option>
                     </select>
                 </td>
-                <td class="p-3 text-center"><button onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 p-2"><i class="fas fa-trash"></i></button></td>`;
+                <td class="p-3 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 p-2"><i class="fas fa-trash"></i></button></td>`;
             tbody.appendChild(tr);
         }
 
-        async function simpanMasterKategori() {
-            let list = [];
-            document.querySelectorAll('#tbody-kategori-master tr').forEach(tr => {
-                const nama = tr.querySelector('.kat-nama').value;
+        async function simpanKategori() {
+            const list = [];
+            document.querySelectorAll('#tbody-kategori tr').forEach(tr => {
+                const nama = tr.querySelector('.kat-nama').value.trim();
                 const harga = parseRupiah(tr.querySelector('.kat-harga').value);
                 const tipe = tr.querySelector('.kat-tipe').value;
                 if(nama) list.push({ nama, harga, tipe });
             });
-
+            masterKategoriList = list;
+            populateKategoriSelects();
             setLoading(true);
             await sendPost({ tipe: "SimpanKategori", list: list });
-            await fetchMasterKategori();
-            alert("Kategori berhasil diperbarui!");
         }
 
         function buildDropdownSelector() {
@@ -736,19 +724,17 @@
         function addItem() {
             const container = document.getElementById('items-container');
             const newRow = document.createElement('div');
-            newRow.className = 'item-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100';
+            newRow.className = 'item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100';
             newRow.innerHTML = `
                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                    <option value="">-- Pilih Kategori / Manual --</option>
+                    <option value="">-- Kategori --</option>
                 </select>
-                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
-                <input type="text" placeholder="Harga Satuan" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="subtotal-text font-bold text-right text-slate-800 flex-1">Rp 0</span>
-                    <button type="button" onclick="this.closest('.item-row').remove(); hitungTotal()" class="text-rose-500 p-1"><i class="fas fa-trash text-xs"></i></button>
-                </div>`;
+                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
+                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
+                <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>`;
             container.appendChild(newRow);
-            populateKategoriDropdowns();
+            populateKategoriSelects();
         }
 
         function addEstItem() {
@@ -762,59 +748,45 @@
             container.appendChild(newRow);
         }
 
+        function getHitungQty(row) {
+            const qtyRaw = parseQtyMeter(row.querySelector('.qty').value);
+            const sel = row.querySelector('.item-kategori');
+            const opt = sel ? sel.options[sel.selectedIndex] : null;
+            const katObj = masterKategoriList.find(k => k.nama === (sel ? sel.value : ''));
+            const tipe = (opt && opt.dataset.tipe) || (katObj && katObj.tipe) || 'normal';
+            if(tipe === 'spanduk' && qtyRaw > 0) {
+                return qtyRaw <= 1 ? 1 : Math.ceil(qtyRaw);
+            }
+            return qtyRaw;
+        }
+
         function hitungTotal() {
-            let totalSub = 0;
+            let subtotalAll = 0;
             document.querySelectorAll('.item-row').forEach(row => {
-                const selectKat = row.querySelector('.item-kategori');
-                const selectedOpt = selectKat ? selectKat.options[selectKat.selectedIndex] : null;
-                const catName = selectKat ? selectKat.value : '';
-                
-                let qtyRaw = parseRupiah(row.querySelector('.qty').value);
-                // Cek apakah kategori spanduk atau nama mengandung spanduk (Logika 0,5 meter dibulatkan ke 1 meter)
-                let katObj = masterKategoriList.find(k => k.nama.toLowerCase() === catName.toLowerCase());
-                let isSpanduk = (katObj && katObj.tipe === 'spanduk') || catName.toLowerCase().includes('spanduk');
-
-                let qtyFinal = qtyRaw;
-                if (isSpanduk) {
-                    // Jika diinput desimal atau pecahan meter, pembulatan ke atas kelipatan 0,5 atau min 1
-                    // Misal input 0.5 meter (disimpan sebagai 5 atau 0.5 jika parse float)
-                }
-
-                // Untuk mengakomodasi input qty koma/meter spanduk:
-                const qtyValStr = row.querySelector('.qty').value.replace(',', '.');
-                let qtyNum = parseFloat(qtyValStr) || 0;
-
-                if (isSpanduk && qtyNum > 0 && qtyNum <= 1) {
-                    qtyNum = 1; // logika khusus spanduk 0,5 meter dihitung 1 meter
-                } else if (isSpanduk && qtyNum > 1) {
-                    // Pembulatan ke kelipatan terdekat atau ke atas jika ada kelebihan desimal
-                    qtyNum = Math.ceil(qtyNum * 2) / 2; 
-                }
-
+                const qty = getHitungQty(row);
                 const price = parseRupiah(row.querySelector('.price').value);
-                const subtotal = qtyNum * price;
-                totalSub += subtotal;
-                
-                row.querySelector('.subtotal-text').innerText = "Rp " + subtotal.toLocaleString('id-ID');
+                const sub = qty * price;
+                subtotalAll += sub;
+                row.querySelector('.subtotal-text').innerText = "Rp " + sub.toLocaleString('id-ID');
             });
-            
-            const diskon = parseRupiah(document.getElementById('inputDiskon').value);
-            let grandTotal = Math.max(0, totalSub - diskon);
 
+            const diskon = parseRupiah(document.getElementById('inputDiskon').value);
+            const total = Math.max(0, subtotalAll - diskon);
+            
             const dpInputElm = document.getElementById('inputDP');
             const persenDP = Number(document.getElementById('persenDP').value);
             
-            if(!isManualDP && grandTotal > 0) {
+            if(!isManualDP && total > 0) {
                 if (persenDP === 1) {
-                    dpInputElm.value = grandTotal.toLocaleString('id-ID');
+                    dpInputElm.value = total.toLocaleString('id-ID');
                 } else {
-                    dpInputElm.value = (grandTotal * persenDP).toLocaleString('id-ID');
+                    dpInputElm.value = (total * persenDP).toLocaleString('id-ID');
                 }
             }
 
             const dpInput = parseRupiah(dpInputElm.value);
-            document.getElementById('grandTotal').innerText = "Rp " + grandTotal.toLocaleString('id-ID');
-            document.getElementById('sisaTagihanText').innerText = "Rp " + Math.max(0, grandTotal - dpInput).toLocaleString('id-ID');
+            document.getElementById('grandTotal').innerText = "Rp " + total.toLocaleString('id-ID');
+            document.getElementById('sisaTagihanText').innerText = "Rp " + Math.max(0, total - dpInput).toLocaleString('id-ID');
         }
 
         function hitungEstimasi() {
@@ -897,7 +869,7 @@
 
                 renderSplitTablesMaster();
             } catch(e) { 
-                console.error("Gagal pencarian:", e);
+                console.error("Gagal melakukan pencarian bulanan:", e);
             }
             setLoading(false);
         }
@@ -989,10 +961,10 @@
                     
                     const safeId = String(r[0]).replace(/'/g, "\\'");
 
-                    let btnAwal = `<button type="button" onclick="cetakNotaStruk('${safeId}', false)" class="text-sky-500 hover:text-sky-700 p-2 hover:bg-sky-50 rounded-lg transition" title="Cetak Nota Awal"><i class="fas fa-file-invoice"></i></button>`;
-                    let btnLunas = `<button type="button" onclick="openPelunasanModal('${safeId}')" class="text-emerald-500 hover:text-emerald-700 p-2 hover:bg-emerald-50 rounded-lg transition" title="Proses Pelunasan"><i class="fas fa-check-circle"></i></button>`;
-                    let btnEdit = `<button type="button" onclick="openEditModal('${safeId}')" class="text-amber-500 hover:text-amber-700 p-2 hover:bg-amber-50 rounded-lg transition relative z-10" title="Edit"><i class="fas fa-edit"></i></button>`;
-                    let btnHapus = `<button type="button" onclick="deleteNota('${safeId}')" class="text-rose-500 hover:text-rose-700 p-2 hover:bg-rose-50 rounded-lg transition" title="Hapus"><i class="fas fa-trash-alt"></i></button>`;
+                    let btnAwal = `<button type="button" onclick="cetakNotaStruk('${safeId}', false)" class="text-sky-500 hover:text-sky-700 p-2 hover:bg-sky-50 rounded-lg transition" title="Cetak Nota Awal (DP)"><i class="fas fa-file-invoice"></i></button>`;
+                    let btnLunas = `<button type="button" onclick="openPelunasanModal('${safeId}')" class="text-emerald-500 hover:text-emerald-700 p-2 hover:bg-emerald-50 rounded-lg transition" title="Proses Pelunasan & Cetak"><i class="fas fa-check-circle"></i></button>`;
+                    let btnEdit = `<button type="button" onclick="openEditModal('${safeId}')" class="text-amber-500 hover:text-amber-700 p-2 hover:bg-amber-50 rounded-lg transition relative z-10" title="Edit Transaksi"><i class="fas fa-edit"></i></button>`;
+                    let btnHapus = `<button type="button" onclick="deleteNota('${safeId}')" class="text-rose-500 hover:text-rose-700 p-2 hover:bg-rose-50 rounded-lg transition" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>`;
 
                     const tr = document.createElement('tr');
                     tr.className = "border-b text-xs hover:bg-slate-50";
@@ -1002,7 +974,10 @@
                         <td class="p-4 text-rose-500 font-bold">${fmt(r[5])}</td>
                         <td class="p-4 text-center">
                             <div class="flex justify-center items-center gap-1 text-base relative z-10">
-                                ${btnAwal}${btnLunas}${btnEdit}${btnHapus}
+                                ${btnAwal}
+                                ${btnLunas}
+                                ${btnEdit}
+                                ${btnHapus}
                             </div>
                         </td>`;
                     tbodyNota.appendChild(tr);
@@ -1022,7 +997,7 @@
                 listPureExp.forEach(r => {
                     const safeExpId = String(r[4]).replace(/'/g, "\\'");
                     const tr = document.createElement('tr'); tr.className = "border-b text-xs hover:bg-slate-50";
-                    tr.innerHTML = `<td class="p-4 text-slate-400">${new Date(r[0]).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="p-4 font-medium">${r[1]} (${r[3]})</td><td class="p-4 font-bold text-red-500">${fmt(r[2])}</td><td class="p-4 text-center"><button type="button" onclick="deletePengeluaran('${safeExpId}')" class="text-rose-500 p-2 hover:bg-rose-50 rounded-lg"><i class="fas fa-trash-alt"></i></button></td>`;
+                    tr.innerHTML = `<td class="p-4 text-slate-400">${new Date(r[0]).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="p-4 font-medium">${r[1]}</td><td class="p-4 font-bold text-red-500">${fmt(r[2])}</td><td class="p-4 text-center"><button type="button" onclick="deletePengeluaran('${safeExpId}')" class="text-rose-500 p-2 hover:bg-rose-50 rounded-lg"><i class="fas fa-trash-alt"></i></button></td>`;
                     tbodyExp.appendChild(tr);
                 });
             }
@@ -1057,7 +1032,9 @@
 
             riwayatNota.forEach(r => {
                 if (r[0] && r[0].toString().startsWith("TRF-")) return;
+                
                 const tglOrder = r[7] ? new Date(r[7]) : new Date();
+                
                 if (tglOrder.getMonth() !== now.getMonth() || tglOrder.getFullYear() !== now.getFullYear()) return;
 
                 const tglDeadline = new Date(tglOrder.getTime() + (7 * 24 * 60 * 60 * 1000));
@@ -1100,10 +1077,8 @@
 
             let arrItems = [];
             document.querySelectorAll('.item-row').forEach(row => {
-                const selectKat = row.querySelector('.item-kategori');
-                const catName = selectKat ? selectKat.value : '';
-                const n = row.querySelector('.item-name').value || catName;
-                const q = row.querySelector('.qty').value;
+                const n = row.querySelector('.item-name').value || row.querySelector('.item-kategori').value;
+                const q = getHitungQty(row);
                 const p = parseRupiah(row.querySelector('.price').value);
                 if(n) arrItems.push(`${n} (${q}x @${Number(p).toLocaleString('id-ID')})`);
             });
@@ -1113,15 +1088,7 @@
             const persenDP = Number(document.getElementById('persenDP').value);
             const dp = parseRupiah(document.getElementById('inputDP').value || (persenDP === 1 ? total : total * persenDP));
 
-            await sendPost({ 
-                tipe: "Nota", 
-                nama: custName, 
-                items: arrItems.join(", "), 
-                total: total, 
-                dp: dp, 
-                metode: document.getElementById('sumberDana').value,
-                diskon: diskon 
-            });
+            await sendPost({ tipe: "Nota", nama: custName, items: arrItems.join(", "), total: total, dp: dp, metode: document.getElementById('sumberDana').value, diskon: diskon });
             clearPmesananForm();
         }
 
@@ -1148,7 +1115,7 @@
 
         function openPelunasanModal(id) {
             const item = getNotaItemById(id);
-            if(!item) return alert("Data nota tidak ditemukan.");
+            if(!item) return alert("Data nota tidak ditemukan pada sesi saat ini.");
             document.getElementById('lunas-id').value = item[0];
             document.getElementById('lunas-cust-name').innerText = item[1];
             const sisa = Number(item[5] || 0);
@@ -1172,24 +1139,40 @@
                     method: 'POST', 
                     mode: 'no-cors', 
                     headers: { 'Content-Type': 'text/plain' }, 
-                    body: JSON.stringify({ tipe: "Pelunasan", id: id, metode: metodeBaru }) 
+                    body: JSON.stringify({ 
+                        tipe: "Pelunasan", 
+                        id: id, 
+                        metode: metodeBaru 
+                    }) 
                 });
 
                 window._lastPelunasanMetode = metodeBaru;
                 cetakNotaStruk(id, true);
 
                 setTimeout(async () => { 
-                    await updateDashboard(); 
+                    const m = document.getElementById('searchBulan').value;
+                    const y = document.getElementById('searchTahun').value;
+                    const now = new Date();
+                    if(Number(m) === now.getMonth() && Number(y) === now.getFullYear()){
+                        await updateDashboard(); 
+                    } else {
+                        await eksekusiCariBulanTahun();
+                    }
                     setLoading(false); 
                 }, 2000);
             } catch (error) {
+                console.error("Gagal melakukan pelunasan:", error);
                 setLoading(false);
             }
         }
 
         function openEditModal(id) {
             const item = getNotaItemById(id);
-            if (!item) return alert("Data nota tidak ditemukan!");
+            
+            if (!item) {
+                alert("Data nota tidak ditemukan!");
+                return;
+            }
 
             document.getElementById('edit-id').value = item[0];
             document.getElementById('edit-nama').value = item[1] || '';
@@ -1201,15 +1184,26 @@
             container.innerHTML = '';
 
             let rawItems = item[2] || '';
-            try { if (typeof rawItems === 'string' && rawItems.startsWith('[')) rawItems = JSON.parse(rawItems); } catch(e) {}
-            if (Array.isArray(rawItems)) rawItems = rawItems.join(', ');
+            
+            try {
+                if (typeof rawItems === 'string' && rawItems.startsWith('[')) {
+                    rawItems = JSON.parse(rawItems);
+                }
+            } catch(e) {}
+
+            if (Array.isArray(rawItems)) {
+                rawItems = rawItems.join(', ');
+            }
 
             if (typeof rawItems === 'string' && rawItems.includes('x @')) {
                 const parts = rawItems.split(', ');
                 parts.forEach(p => {
-                    const matches = p.match(/(.*)\s\((\d+(\.\d+)?)x\s@([\d.]+)\)/);
+                    const matches = p.match(/(.*)\s\((\d+)x\s@([\d.]+)\)/);
                     if (matches) {
-                        addEditItemRow(matches[1].trim(), matches[2], matches[4].replace(/\./g, ''));
+                        const namaBarang = matches[1].trim();
+                        const qtyBarang = matches[2];
+                        const hargaBarang = matches[3].replace(/\./g, '');
+                        addEditItemRow(namaBarang, qtyBarang, hargaBarang);
                     } else {
                         addEditItemRow(p, 1, 0);
                     }
@@ -1219,7 +1213,9 @@
             }
 
             hitungTotalEdit();
-            document.getElementById('modal-edit').classList.remove('hidden');
+            
+            const modal = document.getElementById('modal-edit');
+            modal.classList.remove('hidden');
         }
 
         function addEditItemRow(name = '', qty = 1, price = 0) {
@@ -1239,18 +1235,29 @@
         }
 
         function hitungTotalEdit() {
-            let totalSub = 0;
+            let subtotalAll = 0;
             document.querySelectorAll('.edit-item-row').forEach(row => {
-                const qty = parseRupiah(row.querySelector('.edit-qty').value.replace(',','.'));
-                const price = parseRupiah(row.querySelector('.edit-price').value);
+                const qtyEl = row.querySelector('.edit-qty');
+                const priceEl = row.querySelector('.edit-price');
+                
+                const qty = qtyEl ? parseRupiah(qtyEl.value) : 0;
+                const price = priceEl ? parseRupiah(priceEl.value) : 0;
+                
                 const sub = qty * price;
-                totalSub += sub;
-                row.querySelector('.edit-subtotal-text').innerText = "Rp " + sub.toLocaleString('id-ID');
+                subtotalAll += sub;
+                
+                const subText = row.querySelector('.edit-subtotal-text');
+                if (subText) {
+                    subText.innerText = "Rp " + sub.toLocaleString('id-ID');
+                }
             });
 
-            const diskon = parseRupiah(document.getElementById('edit-diskon').value);
-            const total = Math.max(0, totalSub - diskon);
-            const dp = parseRupiah(document.getElementById('edit-dp').value);
+            const diskonEl = document.getElementById('edit-diskon');
+            const diskon = diskonEl ? parseRupiah(diskonEl.value) : 0;
+            const total = Math.max(0, subtotalAll - diskon);
+
+            const dpEl = document.getElementById('edit-dp');
+            const dp = dpEl ? parseRupiah(dpEl.value) : 0;
             const sisa = Math.max(0, total - dp);
 
             document.getElementById('edit-grandTotal-text').innerText = "Rp " + total.toLocaleString('id-ID');
@@ -1269,7 +1276,7 @@
             let arrItems = [];
             document.querySelectorAll('.edit-item-row').forEach(row => {
                 const n = row.querySelector('.edit-item-name').value;
-                const q = row.querySelector('.edit-qty').value;
+                const q = parseRupiah(row.querySelector('.edit-qty').value);
                 const p = parseRupiah(row.querySelector('.edit-price').value);
                 if(n) arrItems.push(`${n} (${q}x @${Number(p).toLocaleString('id-ID')})`);
             });
@@ -1286,7 +1293,7 @@
                 total: total, 
                 dp: dp, 
                 metode: document.getElementById('edit-metode').value,
-                diskon: diskon 
+                diskon: diskon
             });
         }
 
@@ -1311,12 +1318,16 @@
             let strings = []; 
             document.querySelectorAll('.est-item-row').forEach(row => {
                 const n = row.querySelector('.est-name').value; 
-                const q = row.querySelector('.est-qty').value; 
+                const q = parseRupiah(row.querySelector('.est-qty').value); 
                 const p = parseRupiah(row.querySelector('.est-price').value);
                 if(n) strings.push(`- ${n} (Qty: ${q} x Rp ${Number(p).toLocaleString('id-ID')})`);
             });
 
-            let bonusText = bonusPaket ? `\n🎁 *Bonus Free:* ${bonusPaket}` : "";
+            let bonusText = "";
+            if (bonusPaket) {
+                bonusText = `\n🎁 *Bonus Free:* ${bonusPaket}`;
+            }
+
             const persenVal = Number(document.getElementById('estPersenDP').value);
             let text = "";
             
@@ -1326,22 +1337,23 @@
                 const persenStr = (persenVal * 100) + "%";
                 text = `Halo Kak *${name}*,\n\nBerikut rincian estimasi harga pesanan cetak di *Asheeqa Printing*:\n${strings.join("\n")}${bonusText}\n\n*Total Estimasi:* ${document.getElementById('estTotal').innerText}\n*Wajib DP ${persenStr}:* ${document.getElementById('estDP').innerText}\n*Sisa Saat Selesai:* ${document.getElementById('estSisa').innerText}\n\nTerima kasih kak! ✨`;
             }
+            
             window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        function parseItemsToPrintRows(itemsString) {
+        function parseItemsToPrintRows(itemsString, fallbackTotal) {
             const tbody = document.getElementById('print-items-tbody');
             tbody.innerHTML = '';
 
             if (itemsString && itemsString.includes('x @')) {
                 const parts = itemsString.split(', ');
                 parts.forEach(p => {
-                    const matches = p.match(/(.*)\s\((\d+(\.\d+)?)x\s@([\d.]+)\)/);
+                    const matches = p.match(/(.*)\s\((\d+)x\s@([\d.]+)\)/);
                     if (matches) {
                         const name = matches[1];
                         const qty = matches[2];
-                        const price = Number(matches[4].replace(/[^0-9]/g, ''));
-                        const sub = parseFloat(qty) * price;
+                        const price = Number(matches[3].replace(/[^0-9]/g, ''));
+                        const sub = qty * price;
 
                         const tr = document.createElement('tr');
                         tr.className = "border-b border-slate-100";
@@ -1358,9 +1370,9 @@
                 tr.className = "border-b border-slate-100";
                 tr.innerHTML = `
                     <td class="p-3 font-bold text-slate-900">${itemsString || '-'}</td>
-                    <td class="p-3 text-right">-</td>
+                    <td class="p-3 text-right">Rp ${Number(fallbackTotal).toLocaleString('id-ID')}</td>
                     <td class="p-3 text-center">1</td>
-                    <td class="p-3 text-right font-semibold">-</td>`;
+                    <td class="p-3 text-right font-semibold">Rp ${Number(fallbackTotal).toLocaleString('id-ID')}</td>`;
                 tbody.appendChild(tr);
             }
         }
@@ -1375,33 +1387,29 @@
             const sisaAwal = Number(item[5] || 0);
             const diskonVal = Number(item[8] || 0);
             
-            // Hitung subtotal barang sebelum diskon
-            let subtotalBarang = totalBayar + diskonVal;
-
             const isLunasLangsung = (dpBayar >= totalBayar || sisaAwal === 0) && !isForceLunas;
             const isLunasMurni = (sisaAwal === 0 || isForceLunas);
 
             document.getElementById('print-cust').innerText = item[1];
-            document.getElementById('print-tgl').innerText = new Date(item[7]).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+            const tglFormatted = new Date(item[7]).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+            document.getElementById('print-tgl').innerText = tglFormatted;
             
-            parseItemsToPrintRows(item[2]);
-            
-            // Tampilkan subtotal, diskon jika ada, dan total
-            document.getElementById('print-subtotal-val').innerText = fmt(subtotalBarang);
-            
+            parseItemsToPrintRows(item[2], totalBayar);
+
             const diskonRow = document.getElementById('print-diskon-row');
-            if(diskonVal > 0) {
+            if (diskonVal > 0) {
                 diskonRow.style.display = 'flex';
                 document.getElementById('print-diskon-val').innerText = "- " + fmt(diskonVal);
             } else {
                 diskonRow.style.display = 'none';
             }
-
+            
             document.getElementById('print-total').innerText = fmt(totalBayar);
             
             const dpRow = document.getElementById('print-dp-row');
             const sisaRow = document.getElementById('print-sisa-row');
             const stempelElm = document.getElementById('print-stempel-lunas');
+            
             const badgeDPContainer = document.getElementById('print-badge-dp-container');
             const badgeLunasContainer = document.getElementById('print-badge-lunas-container');
 
@@ -1410,6 +1418,7 @@
             if (isLunasLangsung) {
                 dpRow.style.display = 'none';
                 sisaRow.style.display = 'none';
+                
                 stempelElm.classList.remove('hidden');
                 badgeLunasContainer.classList.add('hidden');
                 badgeDPContainer.querySelector('span').innerHTML = `Metode Bayar: <strong class="uppercase text-sky-950">${item[6] || 'Cash'}</strong>`;
@@ -1417,6 +1426,7 @@
             else if (isLunasMurni) {
                 dpRow.style.display = 'flex';
                 sisaRow.style.display = 'flex';
+
                 const nominalPelunasan = sisaAwal > 0 ? sisaAwal : (totalBayar - dpBayar);
                 
                 document.getElementById('print-dp-label').innerText = "Uang Muka / DP";
@@ -1431,6 +1441,7 @@
             else {
                 dpRow.style.display = 'flex';
                 sisaRow.style.display = 'flex';
+
                 document.getElementById('print-dp-label').innerText = "Uang Muka / DP";
                 document.getElementById('print-dp').innerText = "- " + fmt(dpBayar);
                 document.getElementById('print-sisa-label').innerText = "Sisa Pelunasan";
@@ -1441,8 +1452,12 @@
             }
 
             const oldTitle = document.title;
-            document.title = `${item[1].replace(/[^a-zA-Z0-9]/g, "_")}`;
+            const cleanCustName = item[1].replace(/[^a-zA-Z0-9]/g, "_");
+            const cleanDate = new Date(item[7]).toLocaleDateString('id-ID', {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\//g, "-");
+            document.title = `${cleanCustName}_${cleanDate}`;
+            
             window.print();
+            
             setTimeout(() => { document.title = oldTitle; }, 1000);
         }
 
@@ -1453,17 +1468,13 @@
             const tbody = document.getElementById('print-items-tbody');
             tbody.innerHTML = '';
 
-            let subtotalBarang = 0;
             document.querySelectorAll('.item-row').forEach(row => {
-                const selectKat = row.querySelector('.item-kategori');
-                const catName = selectKat ? selectKat.value : '';
-                const n = row.querySelector('.item-name').value || catName;
-                const q = row.querySelector('.qty').value;
+                const n = row.querySelector('.item-name').value || row.querySelector('.item-kategori').value;
+                const q = getHitungQty(row);
                 const p = parseRupiah(row.querySelector('.price').value);
 
                 if(n) {
-                    const sub = parseFloat(q || 0) * p;
-                    subtotalBarang += sub;
+                    const sub = q * p;
                     const tr = document.createElement('tr');
                     tr.className = "border-b border-slate-100";
                     tr.innerHTML = `
@@ -1486,9 +1497,8 @@
             document.getElementById('print-cust').innerText = custName;
             document.getElementById('print-tgl').innerText = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
 
-            document.getElementById('print-subtotal-val').innerText = fmt(subtotalBarang);
             const diskonRow = document.getElementById('print-diskon-row');
-            if(diskonVal > 0) {
+            if (diskonVal > 0) {
                 diskonRow.style.display = 'flex';
                 document.getElementById('print-diskon-val').innerText = "- " + fmt(diskonVal);
             } else {
@@ -1500,6 +1510,7 @@
             const dpRow = document.getElementById('print-dp-row');
             const sisaRow = document.getElementById('print-sisa-row');
             const stempelElm = document.getElementById('print-stempel-lunas');
+            
             const badgeDPContainer = document.getElementById('print-badge-dp-container');
             const badgeLunasContainer = document.getElementById('print-badge-lunas-container');
             const metodeInput = document.getElementById('sumberDana').value;
@@ -1508,6 +1519,7 @@
                 dpRow.style.display = 'none';
                 sisaRow.style.display = 'none';
                 stempelElm.classList.remove('hidden');
+                
                 badgeLunasContainer.classList.add('hidden');
                 badgeDPContainer.querySelector('span').innerHTML = `Metode Bayar: <strong class="uppercase text-sky-950">${metodeInput}</strong>`;
             } else {
@@ -1517,13 +1529,17 @@
                 document.getElementById('print-dp').innerText = "- " + fmt(dpVal);
                 document.getElementById('print-sisa-label').innerText = "Sisa Pelunasan";
                 document.getElementById('print-sisa').innerText = fmt(sisaVal);
+                
                 document.getElementById('print-badge-dp').innerText = metodeInput;
                 stempelElm.classList.add('hidden');
                 badgeLunasContainer.classList.add('hidden');
             }
 
+            const cName = custName.replace(/[^a-zA-Z0-9]/g, "_");
+            const cDate = new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\//g, "-");
             const originalTitle = document.title;
-            document.title = `${custName.replace(/[^a-zA-Z0-9]/g, "_")}`;
+            document.title = `${cName}_${cDate}`;
+            
             window.print();
             setTimeout(() => { document.title = originalTitle; }, 1000);
 
@@ -1534,7 +1550,14 @@
             try {
                 await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
                 setTimeout(async () => { 
-                    await updateDashboard(); 
+                    const m = document.getElementById('searchBulan').value;
+                    const y = document.getElementById('searchTahun').value;
+                    const now = new Date();
+                    if(Number(m) === now.getMonth() && Number(y) === now.getFullYear()){
+                        await updateDashboard(); 
+                    } else {
+                        await eksekusiCariBulanTahun();
+                    }
                     setLoading(false); 
                 }, 2000);
             } catch(e) { setLoading(false); }
@@ -1550,18 +1573,21 @@
             isManualDP = false; 
             
             document.getElementById('items-container').innerHTML = `
-                <div class="item-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                     <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                        <option value="">-- Pilih Kategori / Manual --</option>
+                        <option value="">-- Kategori --</option>
                     </select>
-                    <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
-                    <input type="text" placeholder="Harga Satuan" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
+                    <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
+                    <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                    <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
                     <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                 </div>`;
             
-            populateKategoriDropdowns();
+            populateKategoriSelects();
             hitungTotal(); 
-            showPage('input', document.querySelector("nav a[onclick*='input']"));
+            
+            const btnInput = document.querySelector("nav a[onclick*='input']");
+            showPage('input', btnInput);
         }
 
         window.onload = async function() {
@@ -1569,7 +1595,7 @@
             document.getElementById('print-logo-img').src = LOGO_URL; 
             
             buildDropdownSelector();
-            await fetchMasterKategori();
+            await loadKategori();
             await updateDashboard();
         };
     </script>
