@@ -49,7 +49,7 @@
 <body class="bg-slate-100 flex flex-col lg:flex-row text-slate-700">
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyeFWAa7vW0EN_FLdx0_qYqFM3IDNBqauVH_9zQu-5fNjw92AgTcGTgq_MHqG3XnLOJuQ/exec";
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW"; 
     </script>
 
@@ -139,7 +139,7 @@
                                     <option value="">-- Kategori --</option>
                                 </select>
                                 <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                                <input type="text" placeholder="Qty / Ukuran (cth: 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
                                 <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
                                 <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                             </div>
@@ -583,8 +583,19 @@
             return Number(val.toString().replace(/[^0-9]/g, '')) || 0;
         }
         function parseQtyMeter(val) {
-            const clean = String(val || '').replace(',', '.').replace(/[^0-9.]/g, '');
-            return parseFloat(clean) || 0;
+            const str = String(val || '').trim().toLowerCase().replace(/,/g, '.');
+            if (!str) return 0;
+
+            if (str.includes('x') || str.includes('*')) {
+                const parts = str.split(/[x*]/);
+                const a = parseFloat(parts[0].replace(/[^0-9.]/g, ''));
+                const b = parseFloat(parts[1].replace(/[^0-9.]/g, ''));
+                if (!isNaN(a) && !isNaN(b)) {
+                    return a * b;
+                }
+            }
+
+            return parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
         }
         function markManualDP() {
             isManualDP = true;
@@ -664,7 +675,7 @@
                     <td class="p-3">
                         <select class="kat-tipe p-2 border rounded-xl bg-white w-full">
                             <option value="normal" ${k.tipe !== 'spanduk' ? 'selected' : ''}>Normal</option>
-                            <option value="spanduk" ${k.tipe === 'spanduk' ? 'selected' : ''}>Spanduk (0,5m = 1m)</option>
+                            <option value="spanduk" ${k.tipe === 'spanduk' ? 'selected' : ''}>Spanduk (<0,5 tetap, >=0,5 naik)</option>
                         </select>
                     </td>
                     <td class="p-3 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 p-2"><i class="fas fa-trash"></i></button></td>`;
@@ -681,7 +692,7 @@
                 <td class="p-3">
                     <select class="kat-tipe p-2 border rounded-xl bg-white w-full">
                         <option value="normal">Normal</option>
-                        <option value="spanduk">Spanduk (0,5m = 1m)</option>
+                        <option value="spanduk">Spanduk (<0,5 tetap, >=0,5 naik)</option>
                     </select>
                 </td>
                 <td class="p-3 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 p-2"><i class="fas fa-trash"></i></button></td>`;
@@ -730,7 +741,7 @@
                     <option value="">-- Kategori --</option>
                 </select>
                 <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                <input type="text" placeholder="Qty / Ukuran (cth: 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
                 <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
                 <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>`;
             container.appendChild(newRow);
@@ -754,8 +765,13 @@
             const opt = sel ? sel.options[sel.selectedIndex] : null;
             const katObj = masterKategoriList.find(k => k.nama === (sel ? sel.value : ''));
             const tipe = (opt && opt.dataset.tipe) || (katObj && katObj.tipe) || 'normal';
-            if(tipe === 'spanduk' && qtyRaw > 0) {
-                return qtyRaw <= 1 ? 1 : Math.ceil(qtyRaw);
+
+            if (tipe === 'spanduk' && qtyRaw > 0) {
+                const desimal = Number((qtyRaw - Math.floor(qtyRaw)).toFixed(4));
+                if (desimal >= 0.5) {
+                    return Math.ceil(qtyRaw);
+                }
+                return qtyRaw;
             }
             return qtyRaw;
         }
@@ -1198,11 +1214,11 @@
             if (typeof rawItems === 'string' && rawItems.includes('x @')) {
                 const parts = rawItems.split(', ');
                 parts.forEach(p => {
-                    const matches = p.match(/(.*)\s\((\d+)x\s@([\d.]+)\)/);
+                    const matches = p.match(/(.*)\s\((\d+(\.\d+)?)x\s@([\d.]+)\)/);
                     if (matches) {
                         const namaBarang = matches[1].trim();
                         const qtyBarang = matches[2];
-                        const hargaBarang = matches[3].replace(/\./g, '');
+                        const hargaBarang = matches[4].replace(/\./g, '');
                         addEditItemRow(namaBarang, qtyBarang, hargaBarang);
                     } else {
                         addEditItemRow(p, 1, 0);
@@ -1224,7 +1240,7 @@
             row.className = 'edit-item-row grid grid-cols-1 sm:grid-cols-4 gap-2 items-center bg-slate-50 p-3 rounded-xl border';
             row.innerHTML = `
                 <input type="text" placeholder="Nama Barang" value="${name}" class="edit-item-name p-2 rounded-lg border text-xs outline-none col-span-1 sm:col-span-1">
-                <input type="text" placeholder="Qty" value="${qty}" class="edit-qty p-2 rounded-lg border text-xs outline-none" oninput="formatInputRupiah(this); hitungTotalEdit()">
+                <input type="text" placeholder="Qty" value="${qty}" class="edit-qty p-2 rounded-lg border text-xs outline-none" oninput="hitungTotalEdit()">
                 <input type="text" placeholder="Harga" value="${Number(price).toLocaleString('id-ID')}" class="edit-price p-2 rounded-lg border text-xs outline-none" oninput="formatInputRupiah(this); hitungTotalEdit()">
                 <div class="flex justify-between items-center sm:justify-end gap-2">
                     <span class="edit-subtotal-text font-bold text-xs text-slate-800">Rp 0</span>
@@ -1240,7 +1256,7 @@
                 const qtyEl = row.querySelector('.edit-qty');
                 const priceEl = row.querySelector('.edit-price');
                 
-                const qty = qtyEl ? parseRupiah(qtyEl.value) : 0;
+                const qty = qtyEl ? parseQtyMeter(qtyEl.value) : 0;
                 const price = priceEl ? parseRupiah(priceEl.value) : 0;
                 
                 const sub = qty * price;
@@ -1276,7 +1292,7 @@
             let arrItems = [];
             document.querySelectorAll('.edit-item-row').forEach(row => {
                 const n = row.querySelector('.edit-item-name').value;
-                const q = parseRupiah(row.querySelector('.edit-qty').value);
+                const q = parseQtyMeter(row.querySelector('.edit-qty').value);
                 const p = parseRupiah(row.querySelector('.edit-price').value);
                 if(n) arrItems.push(`${n} (${q}x @${Number(p).toLocaleString('id-ID')})`);
             });
@@ -1348,12 +1364,12 @@
             if (itemsString && itemsString.includes('x @')) {
                 const parts = itemsString.split(', ');
                 parts.forEach(p => {
-                    const matches = p.match(/(.*)\s\((\d+)x\s@([\d.]+)\)/);
+                    const matches = p.match(/(.*)\s\((\d+(\.\d+)?)x\s@([\d.]+)\)/);
                     if (matches) {
                         const name = matches[1];
                         const qty = matches[2];
-                        const price = Number(matches[3].replace(/[^0-9]/g, ''));
-                        const sub = qty * price;
+                        const price = Number(matches[4].replace(/[^0-9]/g, ''));
+                        const sub = parseFloat(qty) * price;
 
                         const tr = document.createElement('tr');
                         tr.className = "border-b border-slate-100";
@@ -1578,7 +1594,7 @@
                         <option value="">-- Kategori --</option>
                     </select>
                     <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                    <input type="text" placeholder="Qty / Meter" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
+                    <input type="text" placeholder="Qty / Ukuran (cth: 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="hitungTotal()">
                     <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungTotal()">
                     <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                 </div>`;
@@ -1595,8 +1611,17 @@
             document.getElementById('print-logo-img').src = LOGO_URL; 
             
             buildDropdownSelector();
-            await loadKategori();
-            await updateDashboard();
+            try {
+                await loadKategori();
+            } catch(e) {
+                console.error("Load kategori awal gagal:", e);
+            }
+            try {
+                await updateDashboard();
+            } catch(e) {
+                console.error("Update dashboard awal gagal:", e);
+                setLoading(false);
+            }
         };
     </script>
 </body>
